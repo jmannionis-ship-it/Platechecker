@@ -1,0 +1,28 @@
+# Copy to config.yaml and edit.
+
+camera:
+  id: cam-01
+  # Any of:
+  #   RTSP stream : rtsp://user:pass@192.168.1.50:554/stream1
+  #   Video file  : C:/footage/main-st-midday.mp4
+  #   Image folder: C:/footage/stills/
+  source: sample_frames/
+  # How often to sample a frame, in seconds. For video files this skips
+  # through the file at the same rate (simulating a live feed).
+  sample_interval_seconds: 30
+
+anpr:
+  # mock | platerecognizer
+  provider: mock
+  platerecognizer:
+    api_key: "YOUR_API_KEY_HERE"
+    # Region hints improve accuracy: https://docs.platerecognizer.com/#regions
+    regions: ["au"]
+    # Ignore reads below this confidence (0.0 - 1.0)
+    min_confidence: 0.7
+
+storage:
+  database: data/plates.db
+  evidence_dir: evidence
+  # Save the sampled frame as JPEG alongside each event (needed for evidence)
+  save_frames: true
